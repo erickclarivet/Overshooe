@@ -7,10 +7,18 @@ using UnityEngine;
 
 public class PlayerInteraction : MonoBehaviour
 {
-    public IHoldable _objectHoldable = null;
-    public bool _isHoldItem = false;
-    private Animator _animator;
-    public IInteractable _objectInteractable;
+    [SerializeField] Transform _itemPosition;
+    IHoldable _objectHoldable = null;
+    bool _isHoldItem = false;
+    Animator _animator;
+    IInteractable _objectInteractable;
+
+    public IInteractable GetInteractable() => _objectInteractable;
+    public Transform GetItemPosition() => _itemPosition;
+    public Transform GetTransform() => transform;
+    public IHoldable GetHoldable() => _objectHoldable;
+    public void SetHoldable(IHoldable holdable) => _objectHoldable = holdable;
+    public void HoldItem(bool isHoldItem) => _isHoldItem = isHoldItem;
 
     void Start()
     {
@@ -23,9 +31,14 @@ public class PlayerInteraction : MonoBehaviour
         if (gameObject.TryGetComponent<IHoldable>(out var holdable))
         {
             if (isTouching)
-                _objectHoldable = holdable;
-            else
+            {
+                if (_objectHoldable == null)
+                    _objectHoldable = holdable;
+            }
+            else if (ReferenceEquals(_objectHoldable, holdable))
+            {
                 _objectHoldable = null;
+            }
         }
         else if (gameObject.TryGetComponent<IInteractable>(out var interactable))
         {

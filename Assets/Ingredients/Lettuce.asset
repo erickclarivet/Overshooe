@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 006cf4f7ff59e614c9dda140a8a08546, type: 3}
+  m_Name: Lettuce
+  m_EditorClassIdentifier: 
+  displayName: Lettuce
+  prefab: {fileID: 7289722362801806750, guid: beec64356b8cf1f45af1595029a5176f, type: 3}
+  allowedStates: 0000000001000000
+  stateVisuals:
+  - state: 0
+    mesh: {fileID: 2512510468732264742, guid: 7c59a74425852d04eb80953619a3f0bc, type: 3}
+    materials:
+    - {fileID: 2100000, guid: feb75bc52a125a141bf0119a7c9b18c1, type: 2}
+  - state: 1
+    mesh: {fileID: -5267655539525967470, guid: 4ffdb33c62922bd4491161cefc4b660b, type: 3}
+    materials:
+    - {fileID: 2100000, guid: feb75bc52a125a141bf0119a7c9b18c1, type: 2}
