@@ -1,6 +1,7 @@
 using Assets;
 using Assets.ScriptableObjects;
 using System.Linq;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class CutBox : MonoBehaviour, IInteractable
@@ -13,6 +14,14 @@ public class CutBox : MonoBehaviour, IInteractable
     public Transform GetTransform() => transform;
     public Transform GetItemPosition() => _itemPosition;
     public bool CanInterract(PlayerInteraction player) => player.GetInteractable() != null;
+    float _tick = 0f;
+    float _maxTick = 100f;
+    Recipe _currentRecipe = null;
+
+    [SerializeField]
+    GameObject _progressBarGO;
+    [SerializeField]
+    ProgressBar _progressBar;
 
     public void Interract(PlayerInteraction player)
     {
@@ -42,7 +51,7 @@ public class CutBox : MonoBehaviour, IInteractable
 
     public void InteractWithUnderItem(PlayerInteraction player)
     {
-        if (_itemUnderBox != null)
+        if (_itemUnderBox != null && _currentRecipe == null)
         {
             var itemRef = _itemUnderBox.GetDef();
             var itemState = _itemUnderBox.GetState();
@@ -51,7 +60,24 @@ public class CutBox : MonoBehaviour, IInteractable
                                                                 && r.inputs[0].state == itemState);
             if (recipe)
             {
-                _itemUnderBox.SetState(recipe.outputState);
+                _currentRecipe = recipe;
+                _tick = 0f;
+                _progressBarGO.SetActive(true);
+            }
+        }
+        else
+        {
+            _tick += Time.deltaTime * 100;
+            //Debug.Log($"{_tick}/{_maxTick}");
+            _progressBar.Change(_tick);
+            if (_tick >= _maxTick)
+            {
+                _itemUnderBox.SetState(_currentRecipe.outputState);
+                _currentRecipe = null;
+                _tick = 0;
+                _progressBar.Change(_tick);
+                _tick = 0f;
+                _progressBarGO.SetActive(false);
             }
         }
     }

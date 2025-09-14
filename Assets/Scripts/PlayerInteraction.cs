@@ -12,6 +12,7 @@ public class PlayerInteraction : MonoBehaviour
     bool _isHoldItem = false;
     Animator _animator;
     IInteractable _objectInteractable;
+    private bool _interract;
 
     public IInteractable GetInteractable() => _objectInteractable;
     public Transform GetItemPosition() => _itemPosition;
@@ -53,7 +54,7 @@ public class PlayerInteraction : MonoBehaviour
     void Update()
     {
         var grab = Input.GetKeyDown(KeyCode.Space);
-        var interract = Input.GetKeyUp(KeyCode.LeftControl);
+        _interract = Input.GetKey(KeyCode.LeftControl);
         if (grab)
         {
             if (_objectHoldable != null)
@@ -64,12 +65,14 @@ public class PlayerInteraction : MonoBehaviour
             if (_objectInteractable != null && _objectInteractable.CanInterract(this))
                 _objectInteractable.Interract(this);
         }
-        else if (interract && _objectInteractable != null) {
+        else if (_interract && _objectInteractable != null) {
            _objectInteractable.InteractWithUnderItem(this);
         }
 
         Animate();
     }
+
+    public bool IsInterract() => _interract;
 
     void Animate()
     {

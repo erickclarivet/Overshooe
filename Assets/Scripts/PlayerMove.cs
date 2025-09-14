@@ -20,13 +20,21 @@ using UnityEngine.EventSystems;
  * - combinate two element (one on the table + in hand) => not pretty but works v
  *   => issue when change objet with prefab size
  * - Put object in middle of box or hand when hold or put under v
- * - better collision -> user go up the boxes or food, thats not good. => fixed with groundcheck + square collider on food
- * - change prefab when change food
- * - use station type
+ * - better collision -> user go up the boxes or food, thats not good. v
+ *   => fixed with groundcheck + square collider on food
+ * - put a timer + progress bar to transform for cuting or cooking v
+ *   => do better
+ * - box to deliver, when put elem that is in the list, it destroy and remove from list v
+ * - add recipes on top of screen and doing make it disapear v
  * - hold object that allows to interact with other or contains other (knife or pan)
+ * - push code in new git project name undercooked
+ * BONUS: 
+ * - Underline object player can interact with
+ * -------------------------------------------------------
+ * - REWORK OF ALL
+ * - change prefab/game object name when change food
+ * - use station type
  * - Rework rotation character
- * - add recipe on top of screen and doing make it disapear
- * - put a timer + progress bar to transform for cuting or cooking
  * - put everything as prefabs
  * - add shadders => WHY NOT ?
  * - add better light
@@ -34,7 +42,7 @@ using UnityEngine.EventSystems;
  * - add score
  * - make it easy to add struff by design not all code
  * - found better models
- * - replace by shoes of just a underCooked ?
+ * - DO LEVELS
  * - optiomisation
  */
 public class PlayerMove : MonoBehaviour
@@ -66,7 +74,7 @@ public class PlayerMove : MonoBehaviour
         Vector3 input = new Vector3(_moveX, 0f, _moveZ);
 
         var isGrounded = IsGrounded();
-        Debug.Log($"isGrounded:{isGrounded}:input = {input}");
+       // Debug.Log($"isGrounded:{isGrounded}:input = {input}");
         _characterController.stepOffset = isGrounded ? _baseStepOffset : 0f;
         //if (input.sqrMagnitude > 1f) input.Normalize(); // force to go until 1 max not more
 
